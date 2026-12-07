@@ -60,10 +60,8 @@ Ask for them by name: *"run the tenant-isolation-auditor on my branch"*.
 | `add-medical-rule` | New rule or training guideline (source required). |
 | `add-realtime-event` | New Socket.io event. |
 | `seed-exercises` | Import free-exercise-db and tag movement patterns. |
+| `design-review` | Before an M/L feature (technical design doc), and after UI work (mobile + RTL screenshots). |
+| `ready-for-pr` | Definition of Done gate before every PR: tests, S/M/L size, matching reviews, PR description. |
 
-## 6. Suggested workflow per feature
-1. Pick an issue → `git switch -c feat/...`
-2. `/superpowers:brainstorming` or `/feature-dev` to design it.
-3. Implement test-first (superpowers TDD); use the matching project skill.
-4. Run the relevant project agent(s) + `/code-review`.
-5. `/commit-push-pr`, teammate review, merge.
+## 6. Workflow per feature
+See [workflow.md](workflow.md): issue → `design-review` (M/L) → feature branch → test-first code → `ready-for-pr` → PR → CI + review → squash-merge.

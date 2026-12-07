@@ -1,0 +1,52 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: jimboost
+          POSTGRES_PASSWORD: jimboost
+          POSTGRES_DB: jimboost_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://jimboost:jimboost@localhost:5432/jimboost_test
+      JWT_SECRET: ci-only-secret
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect code
+        id: code
+        run: |
+          if [ -f package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No code yet (design phase) - nothing to build or test."; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.code.outputs.present == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - if: steps.code.outputs.present == 'true'
+        run: npm ci
+      - if: steps.code.outputs.present == 'true'
+        run: npm run lint --if-present
+      - if: steps.code.outputs.present == 'true'
+        run: npm test
+      - if: steps.code.outputs.present == 'true'
+        run: npm run build --workspaces --if-present
