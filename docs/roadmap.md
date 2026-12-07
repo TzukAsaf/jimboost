@@ -3,7 +3,7 @@
 Each milestone ends with a demo. Tasks become GitHub issues on the project board.
 
 ## M0 — Foundations (week 1–2)
-- Code scaffold (client + server), CI, Docker Postgres, schema v1 from `docs/design/schema-draft.sql`, seed `free-exercise-db` *(DB owner)*
+- Code scaffold (client + server), CI, Docker Postgres, schema v1 from `docs/design/schema-draft.sql`, read-only DB MCP server (see `docs/claude-code-setup.md` §3), seed `free-exercise-db` *(DB owner)*
 - Auth: register/login, JWT, roles, tenant middleware *(backend)*
 - Client shell: routing, RTL, PWA manifest, login screens *(frontend)*
 - Source & rule collection: PAR-Q+, ACSM — first 15 rules with sources *(research owner)*

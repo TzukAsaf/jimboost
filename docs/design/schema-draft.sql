@@ -141,3 +141,6 @@ END $$;
 CREATE ROLE jimboost_ro WITH LOGIN PASSWORD 'jimboost_ro';
 GRANT CONNECT ON DATABASE jimboost TO jimboost_ro;
 GRANT USAGE ON SCHEMA public TO jimboost_ro;
+-- Defense in depth: read-only enforced by the database itself, not only by the MCP server.
+ALTER ROLE jimboost_ro SET default_transaction_read_only = on;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;

@@ -34,7 +34,6 @@
 docs/              proposal, architecture, data model, roadmap, Claude Code setup
 docs/design/       schema draft (SQL) and seed-data plan
 .claude/           shared Claude Code agents, skills and settings for the team
-.mcp.json          shared MCP servers (read-only DB, once the DB exists)
 .github/           PR and issue templates
 ```
 

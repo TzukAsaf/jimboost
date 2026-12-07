@@ -15,7 +15,6 @@
     "typescript-lsp@claude-plugins-official": true
   },
   "enableAllProjectMcpServers": false,
-  "enabledMcpjsonServers": ["jimboost-db"],
   "permissions": {
     "allow": [
       "Bash(npm test:*)",
