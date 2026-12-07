@@ -49,4 +49,5 @@ This repo is pre-configured for Claude Code. See **[docs/claude-code-setup.md](d
 - [Architecture](docs/architecture.md)
 - [Data model](docs/data-model.md)
 - [Roadmap & task split](docs/roadmap.md)
+- [Development workflow: branches, Definition of Done, CI/CD](docs/workflow.md)
 - [Contributing](CONTRIBUTING.md)

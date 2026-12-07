@@ -20,7 +20,13 @@ Smart personal-trainer app: gym-aware plans, research-based medical rules, real-
 - Engines (`server/src/engines/*`) are **pure functions** (data in, decision out, no DB/IO) so they are easy to unit-test. Routes load data, call engines, persist results.
 - Tests: `node --test` + `supertest` in `server/tests`. Every engine change needs a unit test; every new endpoint needs a tenant-isolation test (user of gym A cannot see/modify gym B).
 - Client: functional components + hooks; mobile-first for trainee screens; Hebrew UI is RTL (`dir="rtl"`).
-- Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`). Branch per feature, PR into `main`, at least one teammate review.
+- Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`).
+
+## Definition of Done (see `docs/workflow.md`)
+
+- Never commit to `main`. One feature branch per issue, PR into `main`, squash-merge.
+- M/L features (> 150 lines, sensitive paths, a new engine/table/event) start with the `design-review` skill.
+- Every change ends with the `ready-for-pr` skill: tests pass locally, size level S/M/L, `/code-review` at the matching level, project agents for the touched areas. Never claim done without test output as evidence.
 
 ## Current phase
 
