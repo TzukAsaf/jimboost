@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מנהל — ניהול ציוד</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0;background:#121212}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+th{font-weight:500;color:#8F8C86;font-size:13px;text-align:right;padding:0 12px 10px}
+td{padding:12px;border-top:1px solid rgba(255,255,255,0.06);font-size:14px}
+body{margin:0}
+</style>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="min-height: 820px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; display: flex; flex-wrap: wrap">
+  <aside style="flex: 0 0 240px; background: #1C1C1B; border-left: 1px solid rgba(255,255,255,0.08); padding: 22px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+  <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 18px"><div style="width: 36px; height: 36px; border-radius: 10px; background: #86C29C; color: #121212; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></div><div style="display: flex; flex-direction: column"><b style="font-size: 15px">Jim Boost</b><span style="font-size: 12px; color: #8F8C86">FitZone תל אביב</span></div></div>
+  <a href="../hifi/Dashboard.html" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; color: #B9B6AF"><span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>תקלות</span><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #262624; color: #B9B6AF">3</span></a><a href="../hifi/Equipment.html" aria-current=page style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; background: rgba(134,194,156,0.12); color: #86C29C; font-weight: 700"><span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>ציוד</span></a><a href="../hifi/CoachRequests.html" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; color: #B9B6AF"><span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/></svg>מאמנים</span><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #262624; color: #B9B6AF">3</span></a><a href="../hifi/TraineeRequests.html" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; color: #B9B6AF"><span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>מתאמנים</span><span style="font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #262624; color: #B9B6AF">4</span></a><a href="../hifi/OwnerTransfer.html" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; color: #B9B6AF"><span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l2 2M15 8l2 2"/></svg>בעלות על המכון</span></a><a href="../hifi/Profile.html" style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 12px; border-radius: 10px; color: #B9B6AF"><span style="display: flex; align-items: center; gap: 10px; white-space: nowrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>פרופיל</span></a>
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; align-items: center; gap: 10px; padding: 12px 8px; border-top: 1px solid rgba(255,255,255,0.08)"><div style="width: 34px; height: 34px; border-radius: 999px; background: #262624; display: flex; align-items: center; justify-content: center; font-weight: 700">א</div><div style="display: flex; flex-direction: column; font-size: 13px"><b>אבי כהן</b><span style="color: #8F8C86">בעל מכון</span></div></div>
+</aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 800">ציוד <span style="color: #8F8C86; font-weight: 500">(42)</span></h1>
+      <a href="#add" style="height: 44px; padding: 0 18px; border-radius: 12px; background: #ECEAE5; color: #121212; font-weight: 700; display: flex; align-items: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>הוספת מכשיר</a>
+    </header>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap">
+      <label style="flex: 1 1 260px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; background: #1C1C1B; border: 1px solid rgba(255,255,255,0.08); color: #8F8C86">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span style="position: absolute; width: 1px; height: 1px; overflow: hidden">חיפוש מכשיר</span>
+        <input type="search" placeholder="חיפוש מכשיר…" style="flex-grow: 1; height: 40px; border: 0; background: transparent; color: #ECEAE5; font: inherit; outline-offset: 2px">
+      </label>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #8F8C86">סוג
+        <select style="height: 44px; border-radius: 12px; background: #1C1C1B; color: #ECEAE5; border: 1px solid rgba(255,255,255,0.08); padding: 0 12px; font: inherit"><option>הכל</option><option>מכונת רגליים</option><option>כבלים</option><option>קרדיו</option></select></label>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #8F8C86">סטטוס
+        <select style="height: 44px; border-radius: 12px; background: #1C1C1B; color: #ECEAE5; border: 1px solid rgba(255,255,255,0.08); padding: 0 12px; font: inherit"><option>הכל</option><option>תקין</option><option>תקול</option><option>בתיקון</option></select></label>
+      <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #8F8C86">אזור
+        <select style="height: 44px; border-radius: 12px; background: #1C1C1B; color: #ECEAE5; border: 1px solid rgba(255,255,255,0.08); padding: 0 12px; font: inherit"><option>הכל</option><option>A</option><option>B</option><option>קרדיו</option></select></label>
+    </div>
+    <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start">
+      <section style="flex: 2 1 520px; min-width: 0; background: #1C1C1B; border-radius: 16px; padding: 16px 8px 8px; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse">
+          <thead><tr><th>שם</th><th>סוג</th><th>אזור</th><th>כמות</th><th>מצב היחידות</th><th><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">פעולות</span></th></tr></thead>
+          <tbody>
+<tr><td><b>לחיצת רגליים</b></td><td style="color: #B9B6AF">מכונת רגליים</td><td style="color: #B9B6AF">B</td><td><b>2</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #EB9387"><span style="width: 8px; height: 8px; border-radius: 999px; background: #EB9387"></span>2 תקולים</span></span></td><td><button type="button" aria-label="עריכת לחיצת רגליים" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>מכונת האק סקוואט</b></td><td style="color: #B9B6AF">מכונת רגליים</td><td style="color: #B9B6AF">B</td><td><b>2</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #86C29C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #86C29C"></span>2 תקינים</span></span></td><td><button type="button" aria-label="עריכת מכונת האק סקוואט" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>מכונת סמית׳</b></td><td style="color: #B9B6AF">מוט מונחה</td><td style="color: #B9B6AF">A</td><td><b>2</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #86C29C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #86C29C"></span>2 תקינים</span></span></td><td><button type="button" aria-label="עריכת מכונת סמית׳" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>קרוס אובר כבלים</b></td><td style="color: #B9B6AF">כבלים</td><td style="color: #B9B6AF">A</td><td><b>2</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #86C29C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #86C29C"></span>2 תקינים</span></span></td><td><button type="button" aria-label="עריכת קרוס אובר כבלים" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>מכונת פרפר</b></td><td style="color: #B9B6AF">מכונת חזה</td><td style="color: #B9B6AF">A</td><td><b>1</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #A3BAE2"><span style="width: 8px; height: 8px; border-radius: 999px; background: #A3BAE2"></span>1 בתיקון</span></span></td><td><button type="button" aria-label="עריכת מכונת פרפר" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>חותר</b></td><td style="color: #B9B6AF">קרדיו</td><td style="color: #B9B6AF">קרדיו</td><td><b>4</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #86C29C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #86C29C"></span>3 תקינים</span><span style="display: flex; align-items: center; gap: 6px; color: #EB9387"><span style="width: 8px; height: 8px; border-radius: 999px; background: #EB9387"></span>1 תקול</span></span></td><td><button type="button" aria-label="עריכת חותר" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>הליכון</b></td><td style="color: #B9B6AF">קרדיו</td><td style="color: #B9B6AF">קרדיו</td><td><b>10</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #86C29C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #86C29C"></span>7 תקינים</span><span style="display: flex; align-items: center; gap: 6px; color: #EB9387"><span style="width: 8px; height: 8px; border-radius: 999px; background: #EB9387"></span>2 תקולים</span><span style="display: flex; align-items: center; gap: 6px; color: #A3BAE2"><span style="width: 8px; height: 8px; border-radius: 999px; background: #A3BAE2"></span>1 בתיקון</span></span></td><td><button type="button" aria-label="עריכת הליכון" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+<tr><td><b>ספסל מתכוונן</b></td><td style="color: #B9B6AF">ספסל</td><td style="color: #B9B6AF">A</td><td><b>6</b></td><td><span style="display: flex; gap: 14px; font-size: 13px; font-weight: 700; white-space: nowrap"><span style="display: flex; align-items: center; gap: 6px; color: #86C29C"><span style="width: 8px; height: 8px; border-radius: 999px; background: #86C29C"></span>6 תקינים</span></span></td><td><button type="button" aria-label="עריכת ספסל מתכוונן" style="height: 34px; padding: 0 12px; border-radius: 8px; border: 0; background: #262624; color: #ECEAE5; font: inherit; font-size: 13px; cursor: pointer">עריכה</button></td></tr>
+</tbody>
+        </table>
+        <p style="margin: 8px 12px; font-size: 13px; color: #8F8C86">מציג 8 מתוך 42</p>
+      </section>
+      <section id="add" style="flex: 1 1 280px; min-width: 0; background: #1C1C1B; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 17px">מכשיר חדש</h2>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8F8C86">שם המכשיר
+          <input type="text" value="לחיצת חזה בישיבה" style="height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #121212; color: #ECEAE5; padding: 0 12px; font: inherit"></label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8F8C86">סוג ציוד (משמש את מנוע ההחלפה)
+          <select style="height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #121212; color: #ECEAE5; padding: 0 12px; font: inherit"><option>מכונת חזה</option><option>כבלים</option></select></label>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8F8C86">אזור
+          <select style="height: 42px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #121212; color: #ECEAE5; padding: 0 12px; font: inherit"><option>A</option><option>B</option></select></label>
+        
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #8F8C86">כמות במכון
+          <span style="display: flex; align-items: center; justify-content: space-between; height: 42px; padding: 0 6px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: #121212">
+            <button type="button" aria-label="הפחתה" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: #262624; color: #ECEAE5; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <b style="color: #ECEAE5; font-size: 16px">4</b>
+            <button type="button" aria-label="הוספה" style="width: 32px; height: 32px; border: 0; border-radius: 8px; background: #262624; color: #ECEAE5; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          </span></label>
+        <a href="../hifi/EquipmentScan.html" style="height: 42px; border-radius: 12px; border: 1px dashed rgba(255,255,255,0.25); color: #ECEAE5; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>צילום המכשיר לזיהוי אוטומטי</a>
+        <button type="button" style="height: 46px; border: 0; border-radius: 12px; background: #ECEAE5; color: #121212; font: inherit; font-weight: 700; cursor: pointer">שמור מכשיר</button>
+      </section>
+    </div>
+  </main>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

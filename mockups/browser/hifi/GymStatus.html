@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדר כושר</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <main style="flex-grow: 1; padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+    <header style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800">חדר כושר</h1>
+      <span style="font-size: 13px; color: #8F8C86">FitZone תל אביב · 42 מכשירים · מתעדכן בזמן אמת</span>
+    </header>
+
+    <p style="margin: 0; font-size: 14px; color: #B9B6AF">ראית תקלה? לחיצה על המכשיר שולחת דיווח לצוות.</p>
+
+    <div style="display: flex; gap: 6px; font-size: 13px; overflow: hidden">
+      <span style="padding: 7px 12px; border-radius: 999px; background: #ECEAE5; color: #121212; font-weight: 700; white-space: nowrap">הכל 42</span>
+      <span style="padding: 7px 12px; border-radius: 999px; background: #262624; white-space: nowrap">תקין 40</span>
+      <span style="padding: 7px 12px; border-radius: 999px; background: #262624; white-space: nowrap">תקול 1</span>
+      <span style="padding: 7px 12px; border-radius: 999px; background: #262624; white-space: nowrap">בתיקון 1</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <sc-for list="{{items}}" as="e">
+        <button type="button" onClick="{{e.tap}}" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #1C1C1B; border: 0; border-radius: 12px; color: #ECEAE5; font: inherit; text-align: right; cursor: pointer">
+          <span style="display: flex; flex-direction: column"><span style="font-weight: 500">{{e.n}}</span><span style="font-size: 12px; color: #8F8C86">אזור {{e.z}}</span></span>
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: {{e.c}}"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{e.c}}"></span>{{e.s}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </main>
+
+  <nav aria-label="ניווט ראשי" style="height: 76px; flex-shrink: 0; background: #1C1C1B; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-around; align-items: center; font-size: 12px">
+    <a href="../Main.html" style="color: #8F8C86; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>בית</a>
+    <a href="../hifi/PlanTab.html" style="color: #8F8C86; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16"/></svg>תוכנית</a>
+    <a href="../hifi/GymStatus.html" aria-current="page" style="color: #86C29C; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>חדר כושר</a>
+    <a href="../hifi/Profile.html" style="color: #8F8C86; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 64px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>פרופיל</a>
+  </nav>
+  <sc-if value="{{open}}">
+    <div style="position: absolute; inset: 0; background: rgba(0,0,0,0.6)"></div>
+    <section role="dialog" aria-label="דיווח על מכשיר" style="position: absolute; right: 0; left: 0; bottom: 0; padding: 24px 20px 28px; border-radius: 24px 24px 0 0; background: #262624; display: flex; flex-direction: column; gap: 16px">
+      <div><h2 style="margin: 0; font-size: 22px; font-weight: 800">{{name}}</h2><p style="margin: 4px 0 0; font-size: 14px; color: #B9B6AF">מה מצב המכשיר?</p></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><button type="button" onClick="{{close}}" style="height: 54px; border-radius: 14px; background: transparent; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; border: 1.5px solid #E07A6C; color: #EB9387">תקול</button><button type="button" onClick="{{close}}" style="height: 54px; border-radius: 14px; background: transparent; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; border: 1.5px solid #86C29C; color: #86C29C">עובד</button></div>
+      <button type="button" onClick="{{close}}" style="height: 40px; border: 0; background: transparent; color: #B9B6AF; font: inherit; font-size: 15px; cursor: pointer">ביטול</button>
+    </section>
+  </sc-if>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { open: location.hash === '#report' ? 3 : -1 }; }
+  renderVals() {
+    const G = '#86C29C';
+    const L = [['לחיצת רגליים', 'B', 'תקול', '#EB9387'], ['מכונת פרפר', 'A', 'בתיקון', '#A3BAE2'], ['הליכון', 'קרדיו', 'תקין', G], ['קרוס אובר כבלים', 'A', 'תקין', G], ['מכונת האק סקוואט', 'B', 'תקין', G], ['מכונת סמית׳', 'A', 'תקין', G], ['חותר', 'קרדיו', 'תקין', G]];
+    const o = this.state.open;
+    return { items: L.map(([n, z, s, c], i) => ({ n, z, s, c, tap: () => this.setState({ open: i }) })), open: o >= 0, name: o >= 0 ? L[o][0] : '', close: () => this.setState({ open: -1 }) };
+  }
+}
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

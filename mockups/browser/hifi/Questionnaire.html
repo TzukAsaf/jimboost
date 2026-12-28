@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שאלון בריאות</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+input[type=radio],input[type=checkbox]{accent-color:#86C29C;width:20px;height:20px;margin:0}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 18px">
+  <header style="display: flex; align-items: center; justify-content: space-between">
+    <a href="../signup/AccountType.html" aria-label="חזרה" style="width: 44px; height: 44px; border-radius: 12px; background: #1C1C1B; display: flex; align-items: center; justify-content: center; color: #ECEAE5">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
+    <span style="font-size: 15px; font-weight: 700">שאלון בריאות</span>
+    <span style="font-size: 14px; color: #8F8C86; width: 44px; text-align: left"><bdi dir="ltr">1 / 3</bdi></span>
+  </header>
+  <div role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="3" aria-label="התקדמות בשאלון" style="height: 6px; border-radius: 999px; background: #262624; overflow: hidden">
+    <div style="width: 33%; height: 100%; background: #86C29C; border-radius: 999px"></div>
+  </div>
+
+  <span style="font-size: 12px; letter-spacing: 0.08em; color: #8F8C86; font-weight: 500">PAR-Q+ · הצהרת בריאות</span>
+  <h1 style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 800">האם רופא אמר לך פעם שיש לך בעיה בלב או לחץ דם גבוה?</h1>
+
+  <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+    <legend style="position: absolute; width: 1px; height: 1px; overflow: hidden">בחרי תשובה</legend>
+    <label style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border-radius: 14px; background: rgba(134,194,156,0.08); border: 1.5px solid #86C29C; font-size: 17px; font-weight: 500; cursor: pointer">
+      <input type="radio" name="q2" checked> כן
+    </label>
+    <label style="display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; border-radius: 14px; background: #1C1C1B; border: 1.5px solid rgba(255,255,255,0.07); font-size: 17px; font-weight: 500; cursor: pointer">
+      <input type="radio" name="q2"> לא
+    </label>
+  </fieldset>
+
+  <section style="border-radius: 16px; background: rgba(224,122,108,0.1); border: 1px solid rgba(224,122,108,0.45); padding: 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #EB9387">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg>
+      דגל אדום: נדרש אישור רופא
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #D4D1CB">כדי לבנות לך תוכנית בטוחה, אנחנו צריכים אישור שרופא התיר לך להתאמן.</p>
+    <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer">
+      <input type="checkbox" checked> רופא אישר לי להתאמן
+    </label>
+  </section>
+
+  <a href="#why" style="font-size: 14px; display: flex; align-items: center; gap: 6px">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    למה אנחנו שואלים?
+  </a>
+
+  <div style="flex-grow: 1"></div>
+  <p style="margin: 0; font-size: 12px; line-height: 1.45; color: #8F8C86">האפליקציה מתאימה את האימון למגבלות שדיווחת עליהן, ואינה מהווה ייעוץ רפואי או תחליף לרופא.</p>
+  <a href="../hifi/Injury.html" style="height: 54px; border-radius: 14px; background: #ECEAE5; color: #121212; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center">המשך</a>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

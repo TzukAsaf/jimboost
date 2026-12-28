@@ -1,0 +1,10 @@
+:root {
+  /* Hi-fi mockups: dark palette */
+  --bg: #121212; --surface-1: #1C1C1B; --surface-2: #262624; --border: rgba(255,255,255,0.08);
+  --text: #ECEAE5; --text-2: #B9B6AF; --muted: #8F8C86;
+  --accent: #86C29C; --amber: #D6A656; --red: #E07A6C; --blue: #8AA6D6;
+  --btn-primary-bg: #ECEAE5; --btn-primary-text: #121212;
+  /* Wireframes: grayscale */
+  --wf-bg: #FFFFFF; --wf-text: #333333; --wf-line: #9E9E9E; --wf-placeholder: #E0E0E0; --wf-muted: #757575;
+  --font: 'Heebo', sans-serif;
+}
