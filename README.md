@@ -1,53 +1,28 @@
-# JimBoost
+# Jim Boost
 
-**A personal-trainer app that knows your gym.** JimBoost builds a training plan from the equipment that actually works in *your* gym, adapts it to your health profile using research-backed rules, swaps exercises in real time when a machine breaks, and lets the community verify equipment status Waze-style.
+אפליקציית אימונים שמתאימה תוכנית למתאמן, לציוד שזמין במכון ולמצב הרפואי. ה-AI בונה את התוכנית ממחקרים שפורסמו, ומסביר כל בחירה עם ציטוט וקישור.
 
-> JimBoost adapts training to limitations the user reports. It is **not** medical advice and does not replace a doctor.
+**שלב נוכחי:** תכנון. עוד לא נכתב קוד.
 
-## The four pillars
+## אפיון
 
-| # | Pillar | What it does |
-|---|--------|--------------|
-| 1 | **Gym-aware plans** | Plans use only equipment the gym manager marked as working. |
-| 2 | **Research-based medical rules** | Health questionnaire (PAR-Q+) + rules engine that blocks exercises, caps intensity and recommends strengthening. Every rule stores its research source. |
-| 3 | **Real-time substitution** | Broken machine → instant alternative for the same muscle group. Only the manager changes a machine's status. |
-| 4 | **Community verification** | Trainees confirm "still broken?" with one tap; each report gets a reliability score that helps (never replaces) the manager's decision. |
+**[האפיון המלא ב-Google Docs](https://docs.google.com/document/d/1wOXMVHS16qAZ4988Vz-ai2y1UTVBAe2yvWaqKdsIYrc/edit)** הוא המסמך הקובע: דרישות, סיפורי משתמש, API, ארכיטקטורה, ה-AI והמסכים.
 
-## Stack
+## מוקאפים
 
-| Layer | Tech |
-|-------|------|
-| Client (trainee mobile app + manager portal) | React, Vite, PWA |
-| Server | Node.js, Express (REST API) |
-| Database | PostgreSQL (multi-tenant: every row is scoped by `gym_id`) |
-| Real-time | Socket.io (one room per gym) |
-| Auth | JWT + bcrypt, role-based (`trainee`, `manager`) |
-| Deploy | Render (server), Vercel (client) |
+פותחים את [`mockups/index.html`](mockups/index.html) בדפדפן אחרי `git clone`. לחיצה על תמונה פותחת את המסך החי. לא צריך שרת או אינטרנט.
 
-## Status
+| תיקייה | מה יש בה |
+|---|---|
+| `mockups/browser/` | קוד המסכים: `signup/` הרשמה, `hifi/` שאר המוקאפים, `wf/` שרטוטים |
+| `mockups/png/` | תמונה של כל מסך |
+| `mockups/design-tokens.css` | צבעי העיצוב |
+| `mockups/fonts/`, `mockups/icons/` | הגופן Heebo (רישיון OFL) והאייקונים |
 
-**Design phase — no application code yet.** This repo holds the design, the data-model draft, the roadmap and the shared Claude Code setup. Implementation starts at milestone M0 in the [roadmap](docs/roadmap.md).
+חלק מהמסכים נפתחים במצב מסוים לפי סוף הכתובת, למשל `hifi/Exercise.html#missed`.
 
-## Repository layout
+## טכנולוגיות
 
-```
-docs/              proposal, architecture, data model, roadmap, Claude Code setup
-docs/design/       schema draft (SQL) and seed-data plan
-.claude/           shared Claude Code agents, skills and settings for the team
-.github/           PR and issue templates
-```
+React (PWA), Node.js + Express, Socket.io, ו-PostgreSQL עם `pgvector`.
 
-Planned code layout (created in M0): `client/` (React PWA) and `server/` (Express with `src/engines`, `src/routes`, `src/realtime`, `src/db`).
-
-## Working with Claude Code
-
-This repo is pre-configured for Claude Code. See **[docs/claude-code-setup.md](docs/claude-code-setup.md)** for the plugins, MCP servers, agents and skills the team uses, and **[CLAUDE.md](CLAUDE.md)** for the project rules Claude follows.
-
-## Docs
-
-- [Project proposal (summary)](docs/proposal.md)
-- [Architecture](docs/architecture.md)
-- [Data model](docs/data-model.md)
-- [Roadmap & task split](docs/roadmap.md)
-- [Development workflow: branches, Definition of Done, CI/CD](docs/workflow.md)
-- [Contributing](CONTRIBUTING.md)
+> ההתאמות לפציעות הן המלצות של AI לפי מחקרים, ולא ייעוץ רפואי.

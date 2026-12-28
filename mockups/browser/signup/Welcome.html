@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ברוכים הבאים</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+input::placeholder{color:#75726C}
+input[type=checkbox]{accent-color:#86C29C;width:20px;height:20px;margin:0;flex-shrink:0}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; display: flex; flex-direction: column; padding: 24px 20px 28px; gap: 14px">
+<div style="flex-grow: 1"></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+  <div style="width: 96px; height: 96px; border-radius: 28px; background: #1C1C1B; border: 1px solid rgba(134,194,156,0.35); display: flex; align-items: center; justify-content: center"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#86C29C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></div>
+  <h1 style="margin: 8px 0 0; font-size: 40px; font-weight: 800; color: #86C29C">Jim Boost</h1>
+  <p style="margin: 0; font-size: 17px; color: #B9B6AF; line-height: 1.45">אימון שמותאם לגוף שלך<br>ולמכשירים שעובדים עכשיו במכון</p>
+</div>
+<div style="height: 28px"></div>
+<a href="../signup/TraineeForm.html" style="height: 56px; border-radius: 14px; background: #ECEAE5; color: #121212; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center">הרשמה</a>
+<a href="../signup/Login.html" style="height: 56px; border-radius: 14px; border: 1.5px solid #86C29C; color: #ECEAE5; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center">התחברות</a>
+<div style="flex-grow: 1"></div>
+<p style="margin: 0; font-size: 12px; color: #8F8C86; text-align: center; line-height: 1.5">בהרשמה הנך מסכים/ה ל<a href="#terms" style="text-decoration: underline">תנאי השימוש ומדיניות הפרטיות</a>.<br>האפליקציה אינה מהווה ייעוץ רפואי.</p>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

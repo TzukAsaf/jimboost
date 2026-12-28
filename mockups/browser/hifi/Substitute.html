@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>החלפת מכשיר</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+input::placeholder{color:#6B7380}
+input[type=checkbox],input[type=radio]{accent-color:#3DDC84;width:20px;height:20px;margin:0;flex-shrink:0}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; display: flex; flex-direction: column; overflow: hidden; padding: 20px 20px 24px; gap: 10px">
+<header style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; flex-shrink: 0">
+  <a href="../hifi/Exercise.html" style="display: flex; align-items: center; gap: 4px; color: #8F8C86; font-size: 14px; min-width: 64px; height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>חזרה</a>
+  <h1 style="margin: 0; font-size: 18px; font-weight: 800">החלפת מכשיר</h1>
+  <span style="min-width: 64px; text-align: left; font-size: 13px; color: #8F8C86">תרגיל 2/5</span>
+</header>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: #1C1C1B; flex-shrink: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8F8C86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span style="font-size: 14px"><b>האק סקוואט</b> <span style="color: #8F8C86">· מכונת האק סקוואט, אזור B</span></span></div>
+<b style="font-size: 16px; flex-shrink: 0">למה להחליף?</b>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0"><sc-for list="{{reasons}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 10px; text-align: right; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: #ECEAE5; font: inherit; cursor: pointer"><span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{o.bd}}; box-sizing: border-box; padding: 3px"><span style="display: block; width: 100%; height: 100%; border-radius: 999px; background: {{o.dot}}"></span></span><span style="font-size: 15px; font-weight: 500">{{o.t}}</span></button></sc-for></div>
+<sc-if value="{{dislike}}" hint-placeholder-val="{{ true }}">
+  <b style="font-size: 15px; flex-shrink: 0">להחליף רק היום או תמיד?</b>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex-shrink: 0"><sc-for list="{{scopes}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 10px; text-align: right; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: #ECEAE5; font: inherit; cursor: pointer"><span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{o.bd}}; box-sizing: border-box; padding: 3px"><span style="display: block; width: 100%; height: 100%; border-radius: 999px; background: {{o.dot}}"></span></span><span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">{{o.t}}</span><span style="font-size: 12px; color: #8F8C86">{{o.d}}</span></span></button></sc-for></div>
+</sc-if>
+<sc-if value="{{broken}}" hint-placeholder-val="{{ false }}">
+  <section style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: rgba(134,194,156,0.08); border: 1px solid rgba(134,194,156,0.4); flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 2px; flex-grow: 1"><b style="font-size: 15px">יש עוד אחת תקינה באזור B</b><span style="font-size: 13px; color: #B9B6AF">הדיווח נשלח לצוות. אפשר להמשיך באותו תרגיל.</span></span><a href="../hifi/Exercise.html" style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 10px; background: #86C29C; color: #121212; font-size: 14px; font-weight: 700; display: flex; align-items: center">מעבר אליה</a></section>
+</sc-if>
+<sc-if value="{{busy}}" hint-placeholder-val="{{ false }}">
+  <span style="font-size: 13px; color: #B9B6AF; flex-shrink: 0">התרגיל המקורי יחזור באימון הבא.</span>
+</sc-if>
+<b style="font-size: 16px; flex-shrink: 0; margin-top: 2px">{{altTitle}}</b>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0"><sc-for list="{{alts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 10px; text-align: right; min-height: 46px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: #ECEAE5; font: inherit; cursor: pointer"><span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{o.bd}}; box-sizing: border-box; padding: 3px"><span style="display: block; width: 100%; height: 100%; border-radius: 999px; background: {{o.dot}}"></span></span><span style="display: flex; flex-direction: column; flex-grow: 1"><span style="font-size: 15px; font-weight: 700">{{o.n}}</span><span style="font-size: 12px; color: #8F8C86">{{o.m}}</span></span><b style="color: #86C29C">{{o.sc}}</b></button></sc-for></div>
+<div style="flex-grow: 1"></div>
+<a href="../hifi/Exercise.html" style="height: 54px; flex-shrink: 0; border-radius: 14px; background: #ECEAE5; color: #121212; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center">השתמשי בו</a>
+<a href="../hifi/Exercise.html" style="height: 32px; flex-shrink: 0; color: #B9B6AF; font-size: 15px; display: flex; align-items: center; justify-content: center; text-decoration: underline; text-underline-offset: 4px">דילוג בלי תחליף</a>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { reason: location.hash === '#broken' ? 0 : 2, scope: 0, alt: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const opt = (on) => ({ bd: on ? '#86C29C' : 'rgba(255,255,255,0.08)', bg: on ? 'rgba(134,194,156,0.08)' : '#1C1C1B', dot: on ? '#86C29C' : 'transparent' });
+    const reasons = ['המכשיר תקול', 'המכשיר תפוס', 'לא רוצה להשתמש בו'].map((t, i) => ({ t, on: s.reason === i, ...opt(s.reason === i), pick: () => this.setState({ reason: i }) }));
+    const scopes = [['רק באימון הזה', 'חד-פעמי'], ['תמיד', 'התרגיל יוחלף בתוכנית']].map(([t, d], i) => ({ t, d, on: s.scope === i, ...opt(s.scope === i), pick: () => this.setState({ scope: i }) }));
+    const alts = [['בולגרי ספליט סקוואט', 'משקולות יד · ארבע ראשי, ישבן', '88%'], ['סקוואט במכונת סמית׳', 'מכונת סמית׳ · ארבע ראשי, ישבן', '84%'], ['לאנג׳ים בהליכה', 'משקולות יד · ארבע ראשי, ישבן', '79%']]
+      .map(([n, m, sc], i) => ({ n, m, sc, on: s.alt === i, ...opt(s.alt === i), pick: () => this.setState({ alt: i }) }));
+    return { altTitle: s.reason === 0 ? 'או תרגיל אחר:' : 'נסי במקום:', reasons, scopes, alts, broken: s.reason === 0, busy: s.reason === 1, dislike: s.reason === 2 };
+  }
+}
+
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WF דיווח על מכשיר</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#333333;text-decoration:none}a:hover{color:#000000}
+input::placeholder{color:#6B7380}
+input[type=checkbox],input[type=radio]{accent-color:#3DDC84;width:20px;height:20px;margin:0;flex-shrink:0}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #333333; font-family: Heebo, sans-serif; padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; position: relative">
+<b style="font-size: 22px">חדר כושר</b><span style="font-size: 13px">לחיצה על מכשיר שולחת דיווח לצוות</span><div style="display: flex; gap: 6px; font-size: 13px"><span style="padding: 6px 10px; border: 2px solid #9E9E9E; border-radius: 999px">הכל</span><span style="padding: 6px 10px; border: 2px solid #9E9E9E; border-radius: 999px">תקין</span><span style="padding: 6px 10px; border: 2px solid #9E9E9E; border-radius: 999px">תקול</span><span style="padding: 6px 10px; border: 2px solid #9E9E9E; border-radius: 999px">בתיקון</span></div><div style="height: 48px; flex-shrink: 0; border: 2px solid #9E9E9E; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px"><span>מכשיר A</span><b>● תקול</b></div><div style="height: 48px; flex-shrink: 0; border: 2px solid #9E9E9E; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px"><span>מכשיר B</span><b>◆ בתיקון</b></div><div style="height: 48px; flex-shrink: 0; border: 2px solid #9E9E9E; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px"><span>מכשיר C</span><b>○ תקין</b></div><div style="height: 48px; flex-shrink: 0; border: 2px solid #9E9E9E; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px"><span>מכשיר D</span><b>○ תקין</b></div><div style="height: 48px; flex-shrink: 0; border: 2px solid #9E9E9E; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px"><span>מכשיר E</span><b>○ תקין</b></div><div style="height: 48px; flex-shrink: 0; border: 2px solid #9E9E9E; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 14px"><span>מכשיר F</span><b>○ תקין</b></div><nav style="margin-top: auto; height: 60px; flex-shrink: 0; border-top: 2px solid #9E9E9E; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; text-align: center; font-size: 13px; margin-left: -20px; margin-right: -20px; margin-bottom: -20px"><span>בית</span><span>תוכנית</span><b>חדר כושר</b><span>פרופיל</span></nav><div style="position: absolute; inset: 0; background: rgba(0,0,0,0.35)"></div><section style="position: absolute; right: 0; left: 0; bottom: 0; background: #FFFFFF; border-top: 3px solid #333; border-radius: 18px 18px 0 0; padding: 20px; display: flex; flex-direction: column; gap: 12px"><b style="font-size: 20px">[מכשיר C]</b><span style="font-size: 14px">מה מצב המכשיר?</span><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex-shrink: 0"><button type="button" style="height: 52px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; color: #333333; border: 2px solid #333333; font: inherit; font-size: 16px; font-weight: 700; ">תקול</button><button type="button" style="height: 52px; flex-shrink: 0; border-radius: 8px; background: #FFFFFF; color: #333333; border: 2px solid #333333; font: inherit; font-size: 16px; font-weight: 700; ">עובד</button></div><span style="text-align: center; font-size: 14px">ביטול</span></section>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

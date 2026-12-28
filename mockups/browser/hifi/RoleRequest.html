@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תפקיד נוסף</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+input::placeholder{color:#6B7380}
+input[type=checkbox],input[type=radio]{accent-color:#3DDC84;width:20px;height:20px;margin:0;flex-shrink:0}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 20px 20px 24px; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; flex-shrink: 0">
+  <a href="../hifi/Profile.html" style="display: flex; align-items: center; gap: 4px; color: #8F8C86; font-size: 14px; min-width: 64px; height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>חזרה</a>
+  <h1 style="margin: 0; font-size: 18px; font-weight: 800">תפקיד נוסף</h1>
+  <span style="min-width: 64px; text-align: left; font-size: 13px; color: #8F8C86"></span>
+</header>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #8F8C86; flex-shrink: 0">התפקידים שלך: <span style="font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(134,194,156,0.14); color: #86C29C; white-space: nowrap">מתאמנת</span></div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 800; flex-shrink: 0">בקשה להיות מאמן/ת</h2>
+<section style="display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: #1C1C1B; border: 1px solid rgba(255,255,255,0.08); flex-shrink: 0"><span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #262624; color: #86C29C; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></svg></span><span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 17px">FitZone תל אביב</b><span style="font-size: 13px; color: #8F8C86">דיזנגוף 50</span></span></section>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #B9B6AF">אחרי שבעל המכון יאשר, תוכל/י לנהל את הציוד ולטפל בתקלות. האימונים שלך ממשיכים כרגיל.</p>
+<div style="flex-grow: 1"></div>
+<a href="../hifi/Profile.html" style="height: 54px; flex-shrink: 0; border-radius: 14px; background: #ECEAE5; color: #121212; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center">שליחת בקשה</a>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>

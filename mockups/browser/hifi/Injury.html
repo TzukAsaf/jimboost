@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כאב או פציעה</title>
+<link rel="stylesheet" href="../../fonts/heebo.css">
+<style>
+body{margin:0}
+a{color:#86C29C;text-decoration:none}a:hover{color:#A6D6B6}
+input::placeholder{color:#6B7380}
+input[type=checkbox],input[type=radio]{accent-color:#3DDC84;width:20px;height:20px;margin:0;flex-shrink:0}
+body{margin:0;min-height:100vh;background:#3A3A3A;display:flex;justify-content:center;align-items:flex-start;padding:24px 0;box-sizing:border-box}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #121212; color: #ECEAE5; font-family: Heebo, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: 20px 20px 24px; gap: 14px">
+<header style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; flex-shrink: 0">
+  <a href="../hifi/Questionnaire.html" style="display: flex; align-items: center; gap: 4px; color: #8F8C86; font-size: 14px; min-width: 64px; height: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>חזרה</a>
+  <h1 style="margin: 0; font-size: 18px; font-weight: 800">שאלון בריאות</h1>
+  <span style="min-width: 64px; text-align: left; font-size: 13px; color: #8F8C86"><sc-if value="{{reg}}"><bdi dir="ltr">2 / 3</bdi></sc-if></span>
+</header>
+<sc-if value="{{reg}}"><div style="height: 6px; border-radius: 999px; background: #262624; overflow: hidden; flex-shrink: 0"><div style="width: 66%; height: 100%; background: #86C29C"></div></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0"><h2 style="margin: 6px 0 0; font-size: 24px; font-weight: 800">יש לך כאב או פציעה?</h2><p style="margin: 0; font-size: 14px; line-height: 1.5; color: #B9B6AF">התשובה תעזור לנו לבנות לך תוכנית בטוחה יותר, שמבוססת על מחקרים שמתאימים לך.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex-shrink: 0"><sc-for list="{{yn}}" as="o"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="height: 46px; border-radius: 14px; background: {{o.bg}}; border: 1.5px solid {{o.bd}}; color: #ECEAE5; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{o.t}}</button></sc-for></div>
+<sc-if value="{{yes}}">
+  <b style="font-size: 15px; margin-top: 4px; flex-shrink: 0">איפה? <span style="font-weight: 400; color: #8F8C86">אפשר לבחור כמה</span></b>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex-shrink: 0"><sc-for list="{{areas}}" as="o"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 14px; border-radius: 14px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: #ECEAE5; font: inherit; font-size: 16px; font-weight: 500; text-align: right; cursor: pointer"><span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 7px; border: 1.5px solid {{o.box}}; display: flex; align-items: center; justify-content: center; color: #86C29C; font-size: 14px; font-weight: 800">{{o.mark}}</span>{{o.t}}</button></sc-for></div>
+  <sc-for list="{{picked}}" as="p"><div style="display: flex; flex-direction: column; gap: 2px; flex-shrink: 0"><b style="font-size: 15px; margin-bottom: 2px">{{p.q}}</b>
+    <sc-for list="{{p.lv}}" as="o"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 34px; padding: 0 2px; border: 0; background: transparent; color: {{o.fg}}; font: inherit; font-size: 15px; text-align: right; cursor: pointer"><span style="width: 18px; height: 18px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{o.bd}}; box-sizing: border-box; padding: 3px"><span style="display: block; width: 100%; height: 100%; border-radius: 999px; background: {{o.dot}}"></span></span>{{o.t}}</button></sc-for></div></sc-for>
+</sc-if>
+<sc-if value="{{flag}}">
+  <section style="border-radius: 16px; background: rgba(224,122,108,0.1); border: 1px solid rgba(224,122,108,0.45); padding: 16px; flex-shrink: 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; color: #EB9387">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg>
+      דגל אדום: נדרש אישור רופא
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #D4D1CB">כדי לבנות לך תוכנית בטוחה, אנחנו צריכים אישור שרופא התיר לך להתאמן.</p>
+    <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer">
+      <input type="checkbox" checked> רופא אישר לי להתאמן
+    </label>
+  </section>
+</sc-if>
+<div style="flex-grow: 1"></div>
+<a href="{{next}}" style="height: 54px; flex-shrink: 0; border-radius: 14px; background: #ECEAE5; color: #121212; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{cta}}</a>
+</div>
+</template>
+<div id="root"></div>
+<script>
+const BASE = "../";
+
+(function(){
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(s){ Object.assign(this.state, typeof s === 'function' ? s(this.state) : s); render(); }
+  forceUpdate(){ render(); } }
+window.DCLogic = DCLogic;
+
+class Component extends DCLogic {
+  // #flag: פציעה חדשה מהפרופיל, בלי אישור רופא קיים. בהרשמה מי שכבר אישר לא נשאל שוב.
+  constructor(p) { super(p); const h = location.hash, f = h === '#flag'; this.state = { yes: h !== '#no', on: [!f, false, false, false, false, false, f, false], lv: [0, 0, 0, 0, 0, 0, f ? 1 : 0, 0], confirmed: !f }; }
+  renderVals() {
+    const s = this.state; const sel = (on) => ({ on, bd: on ? '#86C29C' : 'rgba(255,255,255,0.08)', bg: on ? 'rgba(134,194,156,0.08)' : '#1C1C1B', dot: on ? '#86C29C' : 'transparent' });
+    const T = ['כתף', 'צוואר', 'מרפק או יד', 'גב עליון', 'גב תחתון', 'ירך', 'ברך', 'קרסול'], L = ['כואב לפעמים, או פציעה ישנה', 'כואב עכשיו, או שרופא הגביל אותי'];
+    const set = (k, i, v) => { const a = s[k].slice(); a[i] = v; this.setState({ [k]: a }); };
+    const reg = location.hash !== '#flag';
+    return { yes: s.yes, reg, cta: reg ? 'המשך' : 'שמירה', next: reg ? '/hifi/GoalLevel.dc.html' : '/hifi/Profile.dc.html',
+      yn: [['לא', false], ['כן', true]].map(([t, v]) => ({ t, ...sel(s.yes === v), pick: () => this.setState({ yes: v }) })),
+      areas: T.map((t, i) => ({ t, ...sel(s.on[i]), box: s.on[i] ? '#86C29C' : '#6E6B66', mark: s.on[i] ? '✓' : '', pick: () => set('on', i, !s.on[i]) })),
+      picked: [0, 1, 2, 3, 4, 5, 6, 7].filter((i) => s.on[i]).map((i) => ({ q: 'מה המצב ב' + T[i] + '?', lv: L.map((l, j) => ({ t: l, ...sel(s.lv[i] === j), bd: s.lv[i] === j ? '#86C29C' : '#6E6B66', fg: s.lv[i] === j ? '#ECEAE5' : '#B9B6AF', pick: () => set('lv', i, j) })) })),
+      flag: s.yes && !s.confirmed && s.on.some((x, i) => x && s.lv[i] === 1) };
+  }
+}
+const comp = new Component({});
+const tpl = document.getElementById('tpl'), root = document.getElementById('root');
+function look(scope, path){ path = path.trim(); if (path === 'true') return true; if (path === 'false') return false;
+  let v = scope; for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; } return v; }
+const fill = (s, scope) => s.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = look(scope, p); return (v == null || typeof v === 'function') ? '' : String(v); });
+function expand(node, scope){
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === 3) { if (child.nodeValue.includes('{{')) child.nodeValue = fill(child.nodeValue, scope); continue; }
+    if (child.nodeType !== 1) continue;
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = look(scope, (child.getAttribute('list') || '').replace(/[{}]/g, '')) || [];
+      const as = child.getAttribute('as') || 'item', frag = document.createDocumentFragment();
+      list.forEach((item, i) => { const w = document.createElement('div'); w.innerHTML = child.innerHTML;
+        expand(w, { ...scope, [as]: item, $index: i }); while (w.firstChild) frag.appendChild(w.firstChild); });
+      child.replaceWith(frag); continue;
+    }
+    if (tag === 'sc-if') {
+      const v = look(scope, (child.getAttribute('value') || '').replace(/[{}]/g, ''));
+      if (!v) { child.remove(); continue; }
+      expand(child, scope); const frag = document.createDocumentFragment();
+      while (child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag); continue;
+    }
+    for (const a of Array.from(child.attributes)) {
+      if (/^on/i.test(a.name)) { const fn = look(scope, a.value.replace(/[{}]/g, '')); child.removeAttribute(a.name);
+        if (typeof fn === 'function') child.addEventListener(a.name.slice(2).toLowerCase(), (e) => { if (child.tagName === 'A') e.preventDefault(); fn(e); });
+        continue; }
+      if (a.value.includes('{{')) { let v = fill(a.value, scope);
+        if (a.name === 'href') v = LINK(v);
+        if (['aria-pressed','checked','disabled','selected'].includes(a.name) && (v === 'false' || v === '')) { child.removeAttribute(a.name); continue; }
+        child.setAttribute(a.name, v); }
+    }
+    expand(child, scope);
+  }
+}
+function LINK(h){ const m = /^\/(.+)\.dc\.html$/.exec(h); return m ? BASE + m[1] + '.html' : h; }
+function render(){ root.innerHTML = tpl.innerHTML; expand(root, comp.renderVals()); }
+render();
+})();
+
+</script>
+</body>
+</html>
